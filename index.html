@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>侧边栏菜单系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧菜单栏 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">
+                    <i class="fas fa-cog"></i>
+                    <span>管理系统</span>
+                </h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list" id="navList">
+                    <!-- 菜单项将通过JavaScript动态生成 -->
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="user-info">
+                    <span>当前用户: <strong id="currentUser">管理员</strong></span>
+                    <button class="btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        退出
+                    </button>
+                </div>
+            </header>
+            
+            <div class="content-area">
+                <h1>欢迎使用管理系统</h1>
+                <p>左侧菜单根据用户权限动态显示，仅展示图标和名称，采用上下居中对齐。</p>
+                
+                <div class="demo-controls">
+                    <h3>权限演示</h3>
+                    <button onclick="setUserRole('admin')" class="btn btn-primary">管理员权限</button>
+                    <button onclick="setUserRole('editor')" class="btn btn-secondary">编辑员权限</button>
+                    <button onclick="setUserRole('viewer')" class="btn btn-tertiary">查看员权限</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
