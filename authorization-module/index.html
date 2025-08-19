@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>授权管理系统</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-shield-alt"></i> 管理系统</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>首页概览</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-calendar"></i>
+                            <span>日志</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-key"></i>
+                            <span>授权</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>设置</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-code"></i>
+                            <span>API</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-users"></i>
+                            <span>知识库</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 顶部搜索栏 -->
+            <div class="search-section">
+                <div class="search-form">
+                    <div class="form-group">
+                        <label for="search-name">授权名称:</label>
+                        <input type="text" id="search-name" placeholder="请输入">
+                    </div>
+                    <div class="form-group">
+                        <label for="search-status">状态:</label>
+                        <select id="search-status">
+                            <option value="">请选择</option>
+                            <option value="已连接">已连接</option>
+                            <option value="未连接">未连接</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="search-knowledge">知识库:</label>
+                        <select id="search-knowledge">
+                            <option value="">请选择</option>
+                            <option value="知识库LOGO + 名称">知识库LOGO + 名称</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn-refresh" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 新增授权按钮 -->
+            <div class="action-section">
+                <button type="button" class="btn-primary" onclick="openAddModal()">
+                    <i class="fas fa-plus"></i>
+                    新增授权
+                </button>
+            </div>
+
+            <!-- 授权列表表格 -->
+            <div class="table-section">
+                <table class="auth-table">
+                    <thead>
+                        <tr>
+                            <th>名称</th>
+                            <th>知识库</th>
+                            <th>状态</th>
+                            <th>创建人/创建时间</th>
+                            <th>修改人/修改时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="auth-table-body">
+                        <tr>
+                            <td>京东</td>
+                            <td>知识库LOGO + 名称</td>
+                            <td><span class="status-connected">已连接</span></td>
+                            <td>高飞/2025.08.19 15:15:15</td>
+                            <td>高飞/2025.08.19 15:15:15</td>
+                            <td>
+                                <button class="btn-action btn-edit" onclick="editAuth(1)">编辑</button>
+                                <button class="btn-action btn-delete" onclick="deleteAuth(1)">删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>万里牛</td>
+                            <td>知识库LOGO + 名称</td>
+                            <td><span class="status-disconnected">未连接</span></td>
+                            <td>高飞/2025.08.19 15:15:15</td>
+                            <td>高飞/2025.08.19 15:15:15</td>
+                            <td>
+                                <button class="btn-action btn-edit" onclick="editAuth(2)">编辑</button>
+                                <button class="btn-action btn-delete" onclick="deleteAuth(2)">删除</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增/编辑授权模态框 -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">新增授权</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="authForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="auth-name">授权名称 <span class="required">*</span></label>
+                            <input type="text" id="auth-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="auth-knowledge">关联知识库 <span class="required">*</span></label>
+                            <select id="auth-knowledge" name="knowledge" required>
+                                <option value="">请选择知识库</option>
+                                <option value="知识库1">知识库LOGO + 名称</option>
+                                <option value="知识库2">技术文档库</option>
+                                <option value="知识库3">产品规范库</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="auth-status">状态</label>
+                            <select id="auth-status" name="status">
+                                <option value="已连接">已连接</option>
+                                <option value="未连接">未连接</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="auth-description">描述</label>
+                            <textarea id="auth-description" name="description" rows="3" placeholder="请输入授权描述"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeModal()">取消</button>
+                <button type="button" class="btn-primary" onclick="saveAuth()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认模态框 -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>确认删除</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>确定要删除这个授权项吗？此操作不可撤销。</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeDeleteModal()">取消</button>
+                <button type="button" class="btn-danger" onclick="confirmDelete()">确认删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
