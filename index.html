@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧菜单栏 -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-cog"></i>
+                    <span class="logo-text">管理系统</span>
+                </div>
+                <button class="toggle-btn" id="toggleBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <ul class="menu">
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-home"></i>
+                        <span class="menu-text">首页概览</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span class="menu-text">日志</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-search"></i>
+                        <span class="menu-text">模块</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-cogs"></i>
+                        <span class="menu-text">设置</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-code"></i>
+                        <span class="menu-text">API</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link">
+                        <i class="fas fa-book"></i>
+                        <span class="menu-text">知识库</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- 主内容区域 -->
+        <main class="main-content" id="mainContent">
+            <div class="content-header">
+                <div class="search-section">
+                    <div class="search-group">
+                        <label>搜索条件:</label>
+                        <input type="text" placeholder="请输入" class="search-input">
+                    </div>
+                    <div class="search-group">
+                        <label>状态:</label>
+                        <select class="search-select">
+                            <option>请选择</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                        <label>知识库:</label>
+                        <select class="search-select">
+                            <option>请选择</option>
+                        </select>
+                    </div>
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <button class="add-btn">
+                    <i class="fas fa-plus"></i>
+                    新增条收
+                </button>
+            </div>
+
+            <div class="content-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>名称</th>
+                            <th>知识库</th>
+                            <th>状态</th>
+                            <th>创建人/创建时间</th>
+                            <th>修改人/修改时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>京东</td>
+                            <td>知识库LOGO + 名称</td>
+                            <td><span class="status-badge status-active">已启用</span></td>
+                            <td>高 V/2025.08.19 15:15:15</td>
+                            <td>高 V/2025.08.19 15:15:15</td>
+                            <td>
+                                <button class="action-btn edit-btn">编辑</button>
+                                <button class="action-btn delete-btn">删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>万事卡</td>
+                            <td>知识库LOGO + 名称</td>
+                            <td><span class="status-badge status-inactive">未启用</span></td>
+                            <td>高 V/2025.08.19 15:15:15</td>
+                            <td>高 V/2025.08.19 15:15:15</td>
+                            <td>
+                                <button class="action-btn edit-btn">编辑</button>
+                                <button class="action-btn delete-btn">删除</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
